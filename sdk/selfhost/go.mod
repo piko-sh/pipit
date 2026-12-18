@@ -6,8 +6,8 @@ require (
 	golang.org/x/tools v0.50.0
 	piko.sh/safeconv v0.2.0
 	piko.sh/stablepool v0.3.0
-	pipit.sh/pipit v0.0.0
-	pipit.sh/pipit/sdk/stdlib v0.0.0
+	pipit.sh/pipit v0.0.0-alpha.11
+	pipit.sh/pipit/sdk/stdlib v0.0.0-alpha.11
 )
 
 require (
