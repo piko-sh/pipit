@@ -19,6 +19,7 @@
 package asm
 
 import (
+	"context"
 	"strings"
 	"testing"
 
@@ -39,7 +40,7 @@ func TestGenerateProducesNonEmptyOutput(t *testing.T) {
 	groups := FileGroups()
 	writer := &memWriter{files: make(map[string][]byte)}
 
-	err := asmgen.GenerateFiles(writer, architectures, groups, nil, nil)
+	err := asmgen.GenerateFiles(t.Context(), writer, architectures, groups, nil, nil)
 	require.NoError(t, err, "generate error")
 
 	require.NotEmpty(t, writer.files, "no files generated")
@@ -58,7 +59,7 @@ func TestEachFileGroupGeneratesForBothArchitectures(t *testing.T) {
 	groups := FileGroups()
 	writer := &memWriter{files: make(map[string][]byte)}
 
-	err := asmgen.GenerateFiles(writer, architectures, groups, nil, nil)
+	err := asmgen.GenerateFiles(t.Context(), writer, architectures, groups, nil, nil)
 	require.NoError(t, err, "generate error")
 
 	for _, group := range groups {
@@ -85,7 +86,7 @@ func TestGeneratedFilesContainTextDirectives(t *testing.T) {
 	groups := FileGroups()
 	writer := &memWriter{files: make(map[string][]byte)}
 
-	err := asmgen.GenerateFiles(writer, architectures, groups, nil, nil)
+	err := asmgen.GenerateFiles(t.Context(), writer, architectures, groups, nil, nil)
 	require.NoError(t, err, "generate error")
 
 	registryDependentBaseNames := map[string]bool{
@@ -120,7 +121,7 @@ func TestGeneratedArithmeticFileContainsExpectedHandlers(t *testing.T) {
 	groups := FileGroups()
 	writer := &memWriter{files: make(map[string][]byte)}
 
-	err := asmgen.GenerateFiles(writer, architectures, groups, nil, nil)
+	err := asmgen.GenerateFiles(t.Context(), writer, architectures, groups, nil, nil)
 	require.NoError(t, err, "generate error")
 
 	var arithContent string
@@ -154,7 +155,7 @@ func TestGeneratedComparisonFileContainsExpectedHandlers(t *testing.T) {
 	groups := FileGroups()
 	writer := &memWriter{files: make(map[string][]byte)}
 
-	err := asmgen.GenerateFiles(writer, architectures, groups, nil, nil)
+	err := asmgen.GenerateFiles(t.Context(), writer, architectures, groups, nil, nil)
 	require.NoError(t, err, "generate error")
 
 	var cmpContent string
@@ -187,7 +188,7 @@ func TestGenerateOutputSample(t *testing.T) {
 	groups := FileGroups()
 	writer := &memWriter{files: make(map[string][]byte)}
 
-	err := asmgen.GenerateFiles(writer, architectures, groups, nil, nil)
+	err := asmgen.GenerateFiles(t.Context(), writer, architectures, groups, nil, nil)
 	require.NoError(t, err, "generate error")
 
 	for path, data := range writer.files {
@@ -204,7 +205,7 @@ func TestGenerateOutputSample(t *testing.T) {
 
 	arm64Archs := []BytecodeArchitecturePort{archarm64.New()}
 	arm64Writer := &memWriter{files: make(map[string][]byte)}
-	err = asmgen.GenerateFiles(arm64Writer, arm64Archs, groups, nil, nil)
+	err = asmgen.GenerateFiles(t.Context(), arm64Writer, arm64Archs, groups, nil, nil)
 	require.NoError(t, err, "arm64 generate error")
 
 	for path, data := range arm64Writer.files {
@@ -229,7 +230,7 @@ func TestHeaderFilesGenerate(t *testing.T) {
 	headers := HeaderFiles(testOffsetsForHeaderFiles())
 	writer := &memWriter{files: make(map[string][]byte)}
 
-	err := asmgen.GenerateFiles(writer, architectures, nil, headers, nil)
+	err := asmgen.GenerateFiles(t.Context(), writer, architectures, nil, headers, nil)
 	require.NoError(t, err, "generate error")
 
 	expectedFiles := []string{"dispatch_offsets.h", "dispatch_amd64.h", "dispatch_arm64.h"}
@@ -254,7 +255,7 @@ type memWriter struct {
 	files map[string][]byte
 }
 
-func (w *memWriter) WriteFile(path string, data []byte) error {
+func (w *memWriter) WriteFile(_ context.Context, path string, data []byte) error {
 	w.files[path] = data
 	return nil
 }

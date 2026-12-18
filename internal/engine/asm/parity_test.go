@@ -44,7 +44,7 @@ func TestInstructionParityWithOriginals(t *testing.T) {
 	groups := FileGroups()
 	writer := &memWriter{files: make(map[string][]byte)}
 
-	err := asmgen.GenerateFiles(writer, architectures, groups, nil, nil)
+	err := asmgen.GenerateFiles(t.Context(), writer, architectures, groups, nil, nil)
 	require.NoError(t, err, "generate error")
 
 	originalDir := ".."

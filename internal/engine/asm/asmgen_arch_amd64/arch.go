@@ -189,7 +189,7 @@ func (*BytecodeAMD64Arch) EmitJumpTableBootstrap(
 		e.Blank()
 		inst(e, asmamd64.OperationLoadEffectiveAddress64Bits, fmt.Sprintf("%s(SB), SI", source))
 		inst(e, asmamd64.OperationMove64Bits, fmt.Sprintf("$%d, CX", entriesPerTable))
-		inst(e, asmamd64.InstructionRepeatStringPrefixInline, asmamd64.InstructionMoveStringQuad)
+		inst(e, asmamd64.OperationRepeatStringPrefixInline, asmamd64.OperationMoveStringQuad)
 	}
 	e.Blank()
 	inst(e, asmamd64.OperationReturn, "")
@@ -252,7 +252,7 @@ func (*BytecodeAMD64Arch) ExtractSignedBC(e *asmgen.Emitter, dest string) {
 // Takes e (*asmgen.Emitter) which is the assembly emitter to write to.
 // Takes goSymbol (string) which is the Plan-9 ASM symbol of the Go trampoline to call.
 func (*BytecodeAMD64Arch) EmitInlineGoCallTwoOperandShim(e *asmgen.Emitter, goSymbol string) {
-	e.Instruction(asmamd64.InstructionNoLocalPointers)
+	e.Instruction(asmamd64.DirectiveNoLocalPointers)
 	inst(e, asmamd64.OperationMove64Bits, "DX, BX")
 	inst(e, asmamd64.OperationShiftRight64Bits, "$16, BX")
 	inst(e, asmamd64.OperationMove8To32BitsZeroExtended, "BL, BX")
@@ -308,7 +308,7 @@ func (*BytecodeAMD64Arch) EmitSubOpStrconvFormatBool(e *asmgen.Emitter) {
 // Takes e (*asmgen.Emitter) which is the assembly emitter to write to.
 // Takes goSymbol (string) which is the Plan-9 ASM symbol of the Go trampoline to call.
 func (*BytecodeAMD64Arch) EmitInlineGoCallThreeOperandShim(e *asmgen.Emitter, goSymbol string) {
-	e.Instruction(asmamd64.InstructionNoLocalPointers)
+	e.Instruction(asmamd64.DirectiveNoLocalPointers)
 	inst(e, asmamd64.OperationMove64Bits, "DX, BX")
 	inst(e, asmamd64.OperationShiftRight64Bits, "$16, BX")
 	inst(e, asmamd64.OperationMove8To32BitsZeroExtended, "BL, BX")

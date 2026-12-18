@@ -82,7 +82,7 @@ func (*amd64InlineCallOps) EmitTailCallInline(e *asmgen.Emitter) {
 //
 // Takes e (*asmgen.Emitter) which is the assembly emitter to write to.
 func (*amd64InlineCallOps) EmitTailCallInlineSubroutine(e *asmgen.Emitter) {
-	e.Instruction(asmamd64.InstructionNoLocalPointers)
+	e.Instruction(asmamd64.DirectiveNoLocalPointers)
 	inst(e, asmamd64.OperationMove64Bits, "R15, 0(SP)")
 	inst(e, asmamd64.OperationCall, "\xc2\xb7asmTailCallExecute(SB)")
 	inst(e, asmamd64.OperationMove64Bits, "8(SP), R15")
@@ -175,7 +175,7 @@ func (o *amd64InlineCallOps) EmitReturnVoidInline(e *asmgen.Emitter) {
 //
 // Takes e (*asmgen.Emitter) which is the assembly emitter.
 func (*amd64InlineCallOps) EmitCallInlineSetupGeneralBank(e *asmgen.Emitter) {
-	e.Instruction(asmamd64.InstructionNoLocalPointers)
+	e.Instruction(asmamd64.DirectiveNoLocalPointers)
 	inst(e, asmamd64.OperationMove64Bits, "AX, 24(SP)")
 	inst(e, asmamd64.OperationMove64Bits, "R14, CTX_SAVED_PC(R15)")
 	inst(e, asmamd64.OperationMove64Bits, "R15, 0(SP)")
@@ -198,7 +198,7 @@ func (*amd64InlineCallOps) EmitCallInlineSetupGeneralBank(e *asmgen.Emitter) {
 //
 // Takes e (*asmgen.Emitter) which is the assembly emitter.
 func (*amd64InlineCallOps) EmitCallInlineClearGeneralBank(e *asmgen.Emitter) {
-	e.Instruction(asmamd64.InstructionNoLocalPointers)
+	e.Instruction(asmamd64.DirectiveNoLocalPointers)
 	inst(e, asmamd64.OperationMove64Bits, "R14, CTX_SAVED_PC(R15)")
 	inst(e, asmamd64.OperationMove64Bits, "R15, 0(SP)")
 	inst(e, asmamd64.OperationCall, "·asmReturnClearGeneralBank(SB)")

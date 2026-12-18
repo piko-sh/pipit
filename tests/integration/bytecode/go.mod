@@ -34,9 +34,9 @@ require (
 	golang.org/x/mod v0.41.0 // indirect
 	golang.org/x/sync v0.23.0 // indirect
 	golang.org/x/sys v0.49.0 // indirect
-	piko.sh/asmgen v0.5.0 // indirect
-	piko.sh/safeconv v0.1.0 // indirect
-	piko.sh/safedisk v0.3.0 // indirect
+	piko.sh/asmgen v0.7.0 // indirect
+	piko.sh/safeconv v0.2.0 // indirect
+	piko.sh/safedisk v0.4.0 // indirect
 	piko.sh/stablepool v0.3.0 // indirect
-	piko.sh/vectormaths v0.4.0 // indirect
+	piko.sh/vectormaths v0.6.0 // indirect
 )

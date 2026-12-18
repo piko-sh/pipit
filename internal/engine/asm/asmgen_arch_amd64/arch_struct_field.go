@@ -748,7 +748,7 @@ func (*BytecodeAMD64Arch) FloatCompareAndSet(e *asmgen.Emitter, condition string
 	switch condition {
 	case "EQ":
 		inst(e, asmamd64.OperationMoveScalarDouble, "(R9)("+floatLeftIndex+"*8), X0")
-		inst(e, asmamd64.OperationCompareUnorderedScalarDouble, "(R9)("+floatRightIndex+"*8), X0")
+		inst(e, asmamd64.OperationUnorderedCompareScalarDouble, "(R9)("+floatRightIndex+"*8), X0")
 		inst(e, asmamd64.OperationMove64Bits, "$0, SI")
 		inst(e, asmamd64.OperationSetIfEqual, "SI")
 		inst(e, asmamd64.OperationSetIfParityClear, "CL")
@@ -756,7 +756,7 @@ func (*BytecodeAMD64Arch) FloatCompareAndSet(e *asmgen.Emitter, condition string
 		inst(e, asmamd64.OperationMove64Bits, "SI, (R8)("+integerDestinationIndex+"*8)")
 	case "NE":
 		inst(e, asmamd64.OperationMoveScalarDouble, "(R9)("+floatLeftIndex+"*8), X0")
-		inst(e, asmamd64.OperationCompareUnorderedScalarDouble, "(R9)("+floatRightIndex+"*8), X0")
+		inst(e, asmamd64.OperationUnorderedCompareScalarDouble, "(R9)("+floatRightIndex+"*8), X0")
 		inst(e, asmamd64.OperationMove64Bits, "$0, SI")
 		inst(e, asmamd64.OperationSetIfNotEqual, "SI")
 		inst(e, asmamd64.OperationSetIfParitySet, "CL")
@@ -764,25 +764,25 @@ func (*BytecodeAMD64Arch) FloatCompareAndSet(e *asmgen.Emitter, condition string
 		inst(e, asmamd64.OperationMove64Bits, "SI, (R8)("+integerDestinationIndex+"*8)")
 	case "LT":
 		inst(e, asmamd64.OperationMoveScalarDouble, "(R9)("+floatRightIndex+"*8), X0")
-		inst(e, asmamd64.OperationCompareUnorderedScalarDouble, "(R9)("+floatLeftIndex+"*8), X0")
+		inst(e, asmamd64.OperationUnorderedCompareScalarDouble, "(R9)("+floatLeftIndex+"*8), X0")
 		inst(e, asmamd64.OperationMove64Bits, "$0, SI")
 		inst(e, asmamd64.OperationSetIfHigher, "SI")
 		inst(e, asmamd64.OperationMove64Bits, "SI, (R8)("+integerDestinationIndex+"*8)")
 	case "LE":
 		inst(e, asmamd64.OperationMoveScalarDouble, "(R9)("+floatRightIndex+"*8), X0")
-		inst(e, asmamd64.OperationCompareUnorderedScalarDouble, "(R9)("+floatLeftIndex+"*8), X0")
+		inst(e, asmamd64.OperationUnorderedCompareScalarDouble, "(R9)("+floatLeftIndex+"*8), X0")
 		inst(e, asmamd64.OperationMove64Bits, "$0, SI")
 		inst(e, asmamd64.OperationSetIfCarryClear, "SI")
 		inst(e, asmamd64.OperationMove64Bits, "SI, (R8)("+integerDestinationIndex+"*8)")
 	case "GT":
 		inst(e, asmamd64.OperationMoveScalarDouble, "(R9)("+floatLeftIndex+"*8), X0")
-		inst(e, asmamd64.OperationCompareUnorderedScalarDouble, "(R9)("+floatRightIndex+"*8), X0")
+		inst(e, asmamd64.OperationUnorderedCompareScalarDouble, "(R9)("+floatRightIndex+"*8), X0")
 		inst(e, asmamd64.OperationMove64Bits, "$0, SI")
 		inst(e, asmamd64.OperationSetIfHigher, "SI")
 		inst(e, asmamd64.OperationMove64Bits, "SI, (R8)("+integerDestinationIndex+"*8)")
 	case "GE":
 		inst(e, asmamd64.OperationMoveScalarDouble, "(R9)("+floatLeftIndex+"*8), X0")
-		inst(e, asmamd64.OperationCompareUnorderedScalarDouble, "(R9)("+floatRightIndex+"*8), X0")
+		inst(e, asmamd64.OperationUnorderedCompareScalarDouble, "(R9)("+floatRightIndex+"*8), X0")
 		inst(e, asmamd64.OperationMove64Bits, "$0, SI")
 		inst(e, asmamd64.OperationSetIfCarryClear, "SI")
 		inst(e, asmamd64.OperationMove64Bits, "SI, (R8)("+integerDestinationIndex+"*8)")
@@ -825,7 +825,7 @@ func (*BytecodeAMD64Arch) FloatConversion(e *asmgen.Emitter, direction string, d
 		inst(e, asmamd64.OperationMoveScalarDouble, "(R9)("+sourceIndex+"*8), X0")
 		inst(e, asmamd64.OperationMove64Bits, "$0x43E0000000000000, CX")
 		inst(e, asmamd64.OperationMove64Bits, "CX, X1")
-		inst(e, asmamd64.OperationCompareUnorderedScalarDouble, "X1, X0")
+		inst(e, asmamd64.OperationUnorderedCompareScalarDouble, "X1, X0")
 		inst(e, asmamd64.OperationJumpIfBelow, "float_to_unsigned_small_"+destinationIndex)
 		inst(e, asmamd64.OperationSubtractScalarDouble, "X1, X0")
 		inst(e, asmamd64.OperationConvertTruncatedScalarDoubleToSignedQuad, "X0, SI")

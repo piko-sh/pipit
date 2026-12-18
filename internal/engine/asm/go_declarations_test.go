@@ -40,7 +40,7 @@ func emittedTextSymbols(t *testing.T) map[asmgen.Architecture]map[string]bool {
 
 	architectures := []BytecodeArchitecturePort{archamd64.New(), archarm64.New()}
 	writer := &memWriter{files: make(map[string][]byte)}
-	require.NoError(t, asmgen.GenerateFiles(writer, architectures, FileGroups(), nil, nil))
+	require.NoError(t, asmgen.GenerateFiles(t.Context(), writer, architectures, FileGroups(), nil, nil))
 
 	symbols := map[asmgen.Architecture]map[string]bool{
 		asmgen.ArchitectureAMD64: {},

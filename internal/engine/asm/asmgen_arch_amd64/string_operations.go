@@ -217,8 +217,8 @@ func emitStringCompareByteByByte(e *asmgen.Emitter, neLabel string) {
 	inst(e, asmamd64.OperationMove64Bits, "BX, SI")
 	inst(e, asmamd64.OperationMove64Bits, "CX, DI")
 	inst(e, asmamd64.OperationMove64Bits, "DX, CX")
-	e.Instruction(asmamd64.InstructionRepeatStringPrefix)
-	e.Instruction(asmamd64.InstructionCompareStringByte)
+	e.Instruction(asmamd64.OperationRepeatStringPrefix)
+	e.Instruction(asmamd64.OperationCompareStringByte)
 	inst(e, asmamd64.OperationJumpIfNotEqual, neLabel)
 }
 

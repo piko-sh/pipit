@@ -49,7 +49,7 @@ func TestDeepInstructionComparison(t *testing.T) {
 	}
 
 	writer := &memWriter{files: make(map[string][]byte)}
-	err := asmgen.GenerateFiles(writer, architectures, FileGroups(), HeaderFiles(testOffsetsForHeaderFiles()), nil)
+	err := asmgen.GenerateFiles(t.Context(), writer, architectures, FileGroups(), HeaderFiles(testOffsetsForHeaderFiles()), nil)
 	require.NoError(t, err, "generate error")
 
 	for generatedPath, generatedData := range writer.files {

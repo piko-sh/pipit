@@ -19,6 +19,7 @@
 package asmgen_arch_amd64_test
 
 import (
+	"context"
 	"os"
 	"path/filepath"
 	"strings"
@@ -38,7 +39,7 @@ type generatedFiles struct {
 	files map[string][]byte
 }
 
-func (g *generatedFiles) WriteFile(path string, data []byte) error {
+func (g *generatedFiles) WriteFile(_ context.Context, path string, data []byte) error {
 	g.files[path] = data
 	return nil
 }
@@ -59,7 +60,7 @@ func TestTheEmittersProduceTheCommittedAssembly(t *testing.T) {
 		entries[index] = archamd64.JumpTableEntry(entry)
 	}
 	generated := &generatedFiles{files: map[string][]byte{}}
-	err := asmgen.GenerateFiles(generated, []asm.BytecodeArchitecturePort{archamd64.New(entries...)}, asm.FileGroups(), nil, nil)
+	err := asmgen.GenerateFiles(t.Context(), generated, []asm.BytecodeArchitecturePort{archamd64.New(entries...)}, asm.FileGroups(), nil, nil)
 	require.NoError(t, err)
 	require.NotEmpty(t, generated.files)
 

@@ -19,6 +19,7 @@
 package main
 
 import (
+	"context"
 	"flag"
 	"fmt"
 	"os"
@@ -169,6 +170,7 @@ func runGeneration() error {
 	defer func() { _ = fileSystem.Close() }()
 
 	err = asmgen.GenerateFiles(
+		context.Background(),
 		fileSystem,
 		architecturePorts(),
 		engineasm.FileGroups(),
@@ -196,6 +198,7 @@ func runValidation() error {
 	defer func() { _ = fileSystem.Close() }()
 
 	interpMismatches, err := asmgen.GenerateAndValidate(
+		context.Background(),
 		fileSystem,
 		architecturePorts(),
 		engineasm.FileGroups(),

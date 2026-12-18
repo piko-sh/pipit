@@ -69,7 +69,7 @@ var (
 //
 // Takes e (*asmgen.Emitter) which receives the emitted instructions.
 func (*arm64InlineCallOps) EmitTailCallInline(e *asmgen.Emitter) {
-	e.Instruction(asmarm64.InstructionNoLocalPointers)
+	e.Instruction(asmarm64.DirectiveNoLocalPointers)
 
 	inst5(e, asmarm64.OperationSubtract, "$1, R20, R20")
 	inst5(e, asmarm64.OperationMove64Bits, "R20, CTX_PC(R19)")
@@ -86,7 +86,7 @@ func (*arm64InlineCallOps) EmitTailCallInline(e *asmgen.Emitter) {
 //
 // Takes e (*asmgen.Emitter) which receives the emitted instructions.
 func (*arm64InlineCallOps) EmitTailCallInlineSubroutine(e *asmgen.Emitter) {
-	e.Instruction(asmarm64.InstructionNoLocalPointers)
+	e.Instruction(asmarm64.DirectiveNoLocalPointers)
 
 	inst5(e, asmarm64.OperationMove64Bits, "R19, 8(RSP)")
 	inst5(e, asmarm64.OperationBranchAndLink, "·asmTailCallExecute(SB)")
@@ -106,7 +106,7 @@ func (*arm64InlineCallOps) EmitTailCallInlineSubroutine(e *asmgen.Emitter) {
 //
 // Takes e (*asmgen.Emitter) which receives the emitted instructions.
 func (o *arm64InlineCallOps) EmitCallInline(e *asmgen.Emitter) {
-	e.Instruction(asmarm64.InstructionNoLocalPointers)
+	e.Instruction(asmarm64.DirectiveNoLocalPointers)
 	o.emitCallInlineLookupCallInfo(e)
 	o.emitCallInlineGuardChecks(e)
 	o.emitCallInlineSaveCallerState(e)
@@ -123,7 +123,7 @@ func (o *arm64InlineCallOps) EmitCallInline(e *asmgen.Emitter) {
 //
 // Takes e (*asmgen.Emitter) which is the assembly emitter.
 func (o *arm64InlineCallOps) EmitCallInlineScalar(e *asmgen.Emitter) {
-	e.Instruction(asmarm64.InstructionNoLocalPointers)
+	e.Instruction(asmarm64.DirectiveNoLocalPointers)
 	o.emitCallInlineLookupCallInfo(e)
 	o.emitCallInlineCoreGuardChecks(e)
 	o.emitCallInlineSaveCallerState(e)
@@ -140,7 +140,7 @@ func (o *arm64InlineCallOps) EmitCallInlineScalar(e *asmgen.Emitter) {
 //
 // Takes e (*asmgen.Emitter) which receives the emitted instructions.
 func (o *arm64InlineCallOps) EmitReturnInline(e *asmgen.Emitter) {
-	e.Instruction(asmarm64.InstructionNoLocalPointers)
+	e.Instruction(asmarm64.DirectiveNoLocalPointers)
 	o.emitReturnInlineGuardChecks(e)
 	o.emitReturnInlineCopyReturnValue(e)
 	o.emitReturnInlineClearStringArena(e)
@@ -154,7 +154,7 @@ func (o *arm64InlineCallOps) EmitReturnInline(e *asmgen.Emitter) {
 //
 // Takes e (*asmgen.Emitter) which receives the emitted instructions.
 func (o *arm64InlineCallOps) EmitReturnVoidInline(e *asmgen.Emitter) {
-	e.Instruction(asmarm64.InstructionNoLocalPointers)
+	e.Instruction(asmarm64.DirectiveNoLocalPointers)
 	o.emitReturnVoidInlineGuardChecks(e)
 	o.emitReturnVoidInlineClearStringArena(e)
 	o.emitReturnInlineMaybeClearGeneralBank(e, "rvi")
@@ -167,7 +167,7 @@ func (o *arm64InlineCallOps) EmitReturnVoidInline(e *asmgen.Emitter) {
 //
 // Takes e (*asmgen.Emitter) which is the assembly emitter.
 func (*arm64InlineCallOps) EmitCallInlineSetupGeneralBank(e *asmgen.Emitter) {
-	e.Instruction(asmarm64.InstructionNoLocalPointers)
+	e.Instruction(asmarm64.DirectiveNoLocalPointers)
 
 	inst5(e, asmarm64.OperationMove64Bits, "R2, 32(RSP)")
 	inst5(e, asmarm64.OperationMove64Bits, "R20, CTX_SAVED_PC(R19)")
@@ -191,7 +191,7 @@ func (*arm64InlineCallOps) EmitCallInlineSetupGeneralBank(e *asmgen.Emitter) {
 //
 // Takes e (*asmgen.Emitter) which is the assembly emitter.
 func (*arm64InlineCallOps) EmitCallInlineClearGeneralBank(e *asmgen.Emitter) {
-	e.Instruction(asmarm64.InstructionNoLocalPointers)
+	e.Instruction(asmarm64.DirectiveNoLocalPointers)
 
 	inst5(e, asmarm64.OperationMove64Bits, "R20, CTX_SAVED_PC(R19)")
 	inst5(e, asmarm64.OperationMove64Bits, "R19, 8(RSP)")

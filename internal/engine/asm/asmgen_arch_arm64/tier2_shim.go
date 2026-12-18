@@ -103,7 +103,7 @@ const (
 // Takes trampolineSymbol (string) which is the Plan-9 ASM symbol of the Go trampoline
 // this shim BLs into.
 func (*BytecodeARM64Arch) EmitPathBCallShim(e *asmgen.Emitter, trampolineSymbol string, _ bool) {
-	e.Instruction(asmarm64.InstructionNoLocalPointers)
+	e.Instruction(asmarm64.DirectiveNoLocalPointers)
 
 	inst5(e, asmarm64.OperationMove64Bits, tier2ShimSavePCToCTX)
 	inst5(e, asmarm64.OperationMove64Bits, tier2ShimSavePCToSAVEDPC)
@@ -142,7 +142,7 @@ func (*BytecodeARM64Arch) EmitPathBCallShim(e *asmgen.Emitter, trampolineSymbol 
 // Takes trampolineSymbol (string) which is the Plan-9 ASM symbol of the Go trampoline
 // this shim BLs into.
 func (*BytecodeARM64Arch) EmitTier2CallShimNarrow(e *asmgen.Emitter, trampolineSymbol string) {
-	e.Instruction(asmarm64.InstructionNoLocalPointers)
+	e.Instruction(asmarm64.DirectiveNoLocalPointers)
 
 	inst5(e, asmarm64.OperationMove64Bits, tier2ShimSavePCToCTX)
 	inst5(e, asmarm64.OperationMove64Bits, tier2ShimCallSlotCtx)

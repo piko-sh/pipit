@@ -186,7 +186,7 @@ func (*BytecodeARM64Arch) ExtractSignedBC(e *asmgen.Emitter, dest string) {
 // Takes e (*asmgen.Emitter) which receives the emitted instructions.
 // Takes goSymbol (string) which is the Plan-9 symbol of the Go trampoline to BL into.
 func (*BytecodeARM64Arch) EmitInlineGoCallTwoOperandShim(e *asmgen.Emitter, goSymbol string) {
-	e.Instruction(asmarm64.InstructionNoLocalPointers)
+	e.Instruction(asmarm64.DirectiveNoLocalPointers)
 	inst5(e, asmarm64.OperationLogicalShiftRight, "$16, R0, R1")
 	inst5(e, asmarm64.OperationBitwiseAnd, "$0xFF, R1, R1")
 	inst5(e, asmarm64.OperationLogicalShiftRight, "$24, R0, R2")
@@ -236,7 +236,7 @@ func (*BytecodeARM64Arch) EmitSubOpStrconvFormatBool(e *asmgen.Emitter) {
 // Takes e (*asmgen.Emitter) which receives the emitted instructions.
 // Takes goSymbol (string) which is the Plan-9 symbol of the Go trampoline to BL into.
 func (*BytecodeARM64Arch) EmitInlineGoCallThreeOperandShim(e *asmgen.Emitter, goSymbol string) {
-	e.Instruction(asmarm64.InstructionNoLocalPointers)
+	e.Instruction(asmarm64.DirectiveNoLocalPointers)
 	inst5(e, asmarm64.OperationLogicalShiftRight, "$16, R0, R1")
 	inst5(e, asmarm64.OperationBitwiseAnd, "$0xFF, R1, R1")
 	inst5(e, asmarm64.OperationLogicalShiftRight, "$24, R0, R2")

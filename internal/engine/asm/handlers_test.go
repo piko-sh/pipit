@@ -157,7 +157,7 @@ func TestInlineGoCallRealHandlersHaveNoLocalPointers(t *testing.T) {
 	}
 	groups := FileGroups()
 	writer := &memWriter{files: make(map[string][]byte)}
-	err := asmgen.GenerateFiles(writer, architectures, groups, nil, nil)
+	err := asmgen.GenerateFiles(t.Context(), writer, architectures, groups, nil, nil)
 	require.NoError(t, err)
 
 	affectedFilenames := map[string]bool{
@@ -216,7 +216,7 @@ func TestInlineGoCallRealHandlersHaveNoSpilledPointers(t *testing.T) {
 	}
 	groups := FileGroups()
 	writer := &memWriter{files: make(map[string][]byte)}
-	err := asmgen.GenerateFiles(writer, architectures, groups, nil, nil)
+	err := asmgen.GenerateFiles(t.Context(), writer, architectures, groups, nil, nil)
 	require.NoError(t, err)
 
 	affectedFilenames := map[string]bool{
@@ -290,7 +290,7 @@ func TestAffectedFilesIncludeFuncdataHeader(t *testing.T) {
 	}
 	groups := FileGroups()
 	writer := &memWriter{files: make(map[string][]byte)}
-	err := asmgen.GenerateFiles(writer, architectures, groups, nil, nil)
+	err := asmgen.GenerateFiles(t.Context(), writer, architectures, groups, nil, nil)
 	require.NoError(t, err)
 
 	affectedFilenames := map[string]bool{
@@ -335,7 +335,7 @@ func TestHandlersThatAddToProgramCounterEmitBackEdgePoll(t *testing.T) {
 	}
 	groups := FileGroups()
 	writer := &memWriter{files: make(map[string][]byte)}
-	err := asmgen.GenerateFiles(writer, architectures, groups, nil, nil)
+	err := asmgen.GenerateFiles(t.Context(), writer, architectures, groups, nil, nil)
 	require.NoError(t, err)
 
 	textPattern := regexp.MustCompile(`(?m)^TEXT ·(handler\w+)\(SB\)`)

@@ -19,6 +19,7 @@
 package asm
 
 import (
+	"context"
 	"maps"
 	"path/filepath"
 	"slices"
@@ -36,7 +37,7 @@ import (
 var generatedAssembly = sync.OnceValues(func() (map[string][]byte, error) {
 	writer := &memWriter{files: make(map[string][]byte)}
 	architectures := []BytecodeArchitecturePort{archamd64.New(), archarm64.New()}
-	err := asmgen.GenerateFiles(writer, architectures, FileGroups(), nil, nil)
+	err := asmgen.GenerateFiles(context.Background(), writer, architectures, FileGroups(), nil, nil)
 	return writer.files, err
 })
 

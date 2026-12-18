@@ -95,7 +95,7 @@ const (
 // Takes e (*asmgen.Emitter) which receives the emitted instructions.
 // Takes trampolineSymbol (string) which is the Plan-9 ASM symbol of the Go trampoline.
 func (*BytecodeAMD64Arch) EmitPathBCallShim(e *asmgen.Emitter, trampolineSymbol string, _ bool) {
-	e.Instruction(asmamd64.InstructionNoLocalPointers)
+	e.Instruction(asmamd64.DirectiveNoLocalPointers)
 	inst(e, asmamd64.OperationMove64Bits, tier2ShimSavePCToCTX)
 	inst(e, asmamd64.OperationMove64Bits, tier2ShimSavePCToSAVEDPC)
 	inst(e, asmamd64.OperationAdjustStackPointer, tier2ShimAdjustSPOpen)
@@ -125,7 +125,7 @@ func (*BytecodeAMD64Arch) EmitPathBCallShim(e *asmgen.Emitter, trampolineSymbol 
 // Takes e (*asmgen.Emitter) which receives the emitted instructions.
 // Takes trampolineSymbol (string) which is the Plan-9 ASM symbol of the Go trampoline.
 func (*BytecodeAMD64Arch) EmitTier2CallShimNarrow(e *asmgen.Emitter, trampolineSymbol string) {
-	e.Instruction(asmamd64.InstructionNoLocalPointers)
+	e.Instruction(asmamd64.DirectiveNoLocalPointers)
 	inst(e, asmamd64.OperationMove64Bits, tier2ShimSavePCToCTX)
 	inst(e, asmamd64.OperationAdjustStackPointer, tier2ShimAdjustSPOpen)
 	inst(e, asmamd64.OperationMove64Bits, tier2ShimCallSlotCtx)

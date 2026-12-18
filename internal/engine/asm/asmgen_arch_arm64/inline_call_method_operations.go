@@ -41,7 +41,7 @@ const (
 //
 // Takes e (*asmgen.Emitter) which receives the emitted instructions.
 func (o *arm64InlineCallOps) EmitCallMethodInline(e *asmgen.Emitter) {
-	e.Instruction(asmarm64.InstructionNoLocalPointers)
+	e.Instruction(asmarm64.DirectiveNoLocalPointers)
 	inst5(e, asmarm64.OperationAdd, "$1, R20, R20")
 	o.emitCallInlineLookupCallInfo(e)
 	o.emitCallMethodInlineSelectEntry(e)
